@@ -14,7 +14,7 @@ import shutil
 import subprocess
 from dataclasses import dataclass, field
 
-from PIL import Image, ImageChops, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
 from .text import clean
 
@@ -34,7 +34,10 @@ class Page:
 
 def prepare(photo: bytes) -> Image.Image:
     """Upright, grey, same size. Photo metadata such as location is dropped here."""
-    image = ImageOps.exif_transpose(Image.open(io.BytesIO(photo))).convert("L")
+    try:
+        image = ImageOps.exif_transpose(Image.open(io.BytesIO(photo))).convert("L")
+    except (OSError, Image.DecompressionBombError) as e:
+        raise ReaderUnavailable("This file could not be opened as a picture.") from e
     scale = LONG_SIDE / max(image.size)
     return image.resize((round(image.width * scale), round(image.height * scale)), Image.LANCZOS)
 
@@ -44,13 +47,32 @@ def flatten_light(image: Image.Image) -> Image.Image:
     small = image.resize((image.width // 8, image.height // 8))
     paper = small.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(6))
     ink = ImageChops.subtract(paper.resize(image.size), image)
-    return ImageOps.autocontrast(ImageOps.invert(ink), cutoff=1)
+    page = ImageOps.autocontrast(ImageOps.invert(ink), cutoff=1)
+    # The table around the paper also looks like ink. Letters are thin, so anything that
+    # survives a wide closing is background, not text.
+    half = page.resize((page.width // 2, page.height // 2))
+    solid = half.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.MinFilter(19))
+    page.paste(255, mask=solid.resize(page.size).point(lambda v: 255 if v < 200 else 0))
+    return page
+
+
+def straighten(image: Image.Image) -> Image.Image:
+    """Turn a slightly tilted page upright. Upright rows give the sharpest light/dark profile."""
+    small = image.copy()
+    small.thumbnail((600, 600))
+
+    def sharpness(angle: float) -> float:
+        turned = small.rotate(angle, fillcolor=255, resample=Image.BILINEAR)
+        return ImageStat.Stat(turned.resize((1, turned.height), Image.BOX)).var[0]
+
+    angle = max((a / 4 for a in range(-16, 17)), key=sharpness)
+    return image.rotate(angle, fillcolor=255, resample=Image.BICUBIC) if angle else image
 
 
 def read_page(photo: bytes) -> Page:
     if not shutil.which("tesseract"):
         raise ReaderUnavailable("Tesseract is not installed. Type the menu as text instead.")
-    image = flatten_light(prepare(photo))
+    image = straighten(flatten_light(prepare(photo)))
     read = _ocr_lines(image)  # (top, bottom, text)
     page = Page()
     for top, bottom in ink_rows(image):
@@ -71,7 +93,7 @@ def read_page(photo: bytes) -> Page:
 def ink_rows(image: Image.Image) -> list[tuple[int, int]]:
     """Top and bottom of each horizontal band that looks like a row of text."""
     dark = image.point(lambda v: 255 if v < 140 else 0)
-    coverage = list(dark.resize((1, image.height), Image.BOX).getdata())
+    coverage = dark.resize((1, image.height), Image.BOX).tobytes()
     rows, start = [], None
     for y, value in enumerate([*coverage, 0]):
         if value >= 2 and start is None:

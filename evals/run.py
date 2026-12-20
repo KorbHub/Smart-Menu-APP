@@ -19,6 +19,7 @@ from pathlib import Path
 
 import yaml
 
+from smartmenu.extract import extract
 from smartmenu.knowledge import default_knowledge
 from smartmenu.models import ItemResult, Needs, Verdict
 from smartmenu.pipeline import run
@@ -51,10 +52,13 @@ def score(menu: dict, stem: str, mode: str, k, unknown_is_fine: bool = False) ->
         if mode == "text"
         else {"photo": (HERE / "menus" / "img" / f"{stem}-{MODES[mode]}").read_bytes()}
     )
+    prices = {i.name: i.price_yen for i in extract(menu["lines"], k).items}
+    prices = {name: prices.get(name) for name in menu["dishes"]}
     n = Counter()
     for person, needs in people(k).items():
         report = run(needs, knowledge=k, **source)
-        answers = _pair_up(list(menu["dishes"]), report.results)
+        answers, garbled = _pair_up(prices, report.results)
+        n["garbled"] += len(garbled)
         unread_rows = report.unread_rows  # each one can account for one missing dish
         for name, label in menu["dishes"].items():
             want = expected(label, needs)
@@ -84,6 +88,7 @@ def summary(n: Counter) -> dict:
         "wrongly cleared": n["wrongly_cleared"],
         "dish lost without a warning": n["not_read_silently"],
         "dish not read, and the app said so": n["not_read_and_said_so"],
+        "name garbled, shown with its price": n["garbled"],
         "said avoid when it should": _share(n["avoid->avoid"], avoid),
         "cleared when it should": _share(n["clear->no_known_conflict"], clear),
         "said avoid when it was fine": _share(n["clear->avoid"], clear),
@@ -109,18 +114,26 @@ def _conflicts(r: ItemResult, needs: Needs) -> bool:
     return any(e.tag in needs.avoid | needs.ask for e in r.match.evidence)
 
 
-def _pair_up(names: list[str], results: list[ItemResult]) -> dict[str, ItemResult]:
+def _pair_up(prices: dict, results: list[ItemResult]) -> tuple[dict[str, ItemResult], list[str]]:
     """Match printed dishes to answers one to one, closest names first.
 
     One to one matters: otherwise a lost カレーうどん would be scored with かけうどん's answer.
+    A name too garbled to recognise is matched by its price, as the person at the table would.
     """
-    scored = [(similarity(a, r.item.name), a, i) for a in names for i, r in enumerate(results)]
+    scored = [(similarity(a, r.item.name), a, i) for a in prices for i, r in enumerate(results)]
     pairs, used = {}, set()
     for close, name, i in sorted(scored, reverse=True):
         if close >= 0.6 and name not in pairs and i not in used:
             pairs[name] = results[i]
             used.add(i)
-    return pairs
+    garbled = []
+    for name, price in prices.items():
+        for i, r in enumerate(results):
+            if name not in pairs and i not in used and price and r.item.price_yen == price:
+                pairs[name] = r
+                used.add(i)
+                garbled.append(name)
+    return pairs, garbled
 
 
 def _in_lines(name: str, lines: list[str]) -> bool:
@@ -157,6 +170,11 @@ def main(argv: list[str] | None = None) -> int:
         totals.setdefault(f"{menu['split']}, text, unknown = fine", Counter()).update(
             score(menu, path.stem, "text", k, unknown_is_fine=True)
         )
+        sheet = HERE / "recipe_sheets" / path.name
+        if sheet.exists():
+            own = k.with_recipes(yaml.safe_load(sheet.read_text(encoding="utf-8")))
+            totals[f"{menu['title']}, text, general list"] = score(menu, path.stem, "text", k)
+            totals[f"{menu['title']}, text, its own recipes"] = score(menu, path.stem, "text", own)
 
     results = {key: summary(n) for key, n in sorted(totals.items())}
     print(_table(results))

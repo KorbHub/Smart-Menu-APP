@@ -38,17 +38,18 @@ def run(
         with _timed(trace, "model"):
             try:
                 reading = model.read_menu(photo)
-                found, trace.added_back_items = cross_check(reading.items, found)
+                found = cross_check(reading.items, found)
                 trace.input_tokens = reading.input_tokens
                 trace.output_tokens = reading.output_tokens
             except ModelUnavailable as e:
                 trace.fallback = str(e)
 
     with _timed(trace, "check"):
-        results = [check(i, knowledge.match(i.name), needs, knowledge) for i in found.items]
+        results = [check(item, needs, knowledge) for item in found.items]
 
     trace.items = len(results)
-    trace.ungrounded_items = sum(not i.grounded for i in found.items)
+    trace.one_reader_items = sum(not i.seen_by_both for i in found.items)
+    trace.disputed_items = sum(i.other_reading is not None for i in found.items)
     results.sort(key=lambda r: ORDER[r.verdict])
     return Report(
         results=results,

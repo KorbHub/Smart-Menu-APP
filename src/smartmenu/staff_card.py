@@ -10,7 +10,11 @@ from pydantic import BaseModel
 
 from .models import ItemResult, Needs
 
-ANSWERS = [("入っていません", "Not in it"), ("入っています", "It is in it"), ("わかりません", "Not sure")]
+ANSWERS = [
+    ("入っていません", "Not in it"),
+    ("入っています", "It is in it"),
+    ("わかりません", "Not sure"),
+]
 
 
 class StaffCard(BaseModel):

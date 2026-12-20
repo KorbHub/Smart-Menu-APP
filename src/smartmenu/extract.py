@@ -9,9 +9,10 @@ from .models import Extraction, MenuItem
 from .text import clean, fold, similarity
 
 _LEADERS = re.compile(r"[.·・…‥_\-]{2,}")
-# A price at the end of a line. The last part allows one stray character, because OCR often
-# misreads 円.
-_PRICE = re.compile(r"[¥\\]?\s*(\d{1,2}[,.]{1,2}\d{3}|\d{2,4})\s*\S?\s*(?:\(?税[込別抜]\)?)?\W{0,2}$")
+# A price at the end of a line. The stray character after it is usually a misread 円.
+_PRICE = re.compile(
+    r"[¥\\]?\s*(\d{1,2}[,.]{1,2}\d{3}|\d{2,4})\s*\S?\s*(?:\(?税[込別抜]\)?)?\W{0,2}$"
+)
 _HEADER = re.compile(r"^[【\[<〈《■◆●◇□★☆]")
 _HAS_JAPANESE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 SAME_NAME = 0.6
@@ -43,28 +44,46 @@ def extract(lines: list[str], knowledge: Knowledge) -> Extraction:
     return out
 
 
-def cross_check(read: list[MenuItem], printed: Extraction) -> tuple[Extraction, int]:
+def cross_check(read: list[MenuItem], printed: Extraction) -> Extraction:
     """Combine a model's reading with the offline one, so the model can add but not hide.
 
-    A name the offline reader cannot find is kept but marked ungrounded, which stops it being
-    cleared. A dish the model left out is added back. Returns the result and how many were added.
+    Dishes are paired one to one, closest names first. If the two names differ, both are kept and
+    both are checked. A dish only one reader saw stays in the list, marked as such.
     """
-    lines = [i.name for i in printed.items] + printed.unplaced_lines
-    items = [i.model_copy(update={"grounded": _is_printed(i.name, lines)}) for i in read]
-    missing = [i for i in printed.items if not _is_printed(i.name, [r.name for r in read])]
-    merged = Extraction(items=items + missing, unplaced_lines=printed.unplaced_lines)
-    return merged, len(missing)
+    scored = [
+        (_closeness(a, b), i, j) for i, a in enumerate(read) for j, b in enumerate(printed.items)
+    ]
+    partner: dict[int, int] = {}
+    for close, i, j in sorted(scored, reverse=True):
+        if close >= SAME_NAME and i not in partner and j not in partner.values():
+            partner[i] = j
+
+    items = []
+    for i, item in enumerate(read):
+        if i not in partner:
+            items.append(item.model_copy(update={"seen_by_both": False}))
+            continue
+        other = printed.items[partner[i]].name
+        same = fold(other) == fold(item.name)
+        items.append(item.model_copy(update={"other_reading": None if same else other}))
+    items += [
+        b.model_copy(update={"seen_by_both": False})
+        for j, b in enumerate(printed.items)
+        if j not in partner.values()
+    ]
+    return Extraction(items=items, unplaced_lines=printed.unplaced_lines)
 
 
-def _is_printed(name: str, lines: list[str]) -> bool:
-    return any(similarity(name, line) >= SAME_NAME for line in lines)
+def _closeness(a: MenuItem, b: MenuItem) -> float:
+    same_price = a.price_yen is not None and a.price_yen == b.price_yen
+    return similarity(a.name, b.name) + (0.2 if same_price else 0)
 
 
 def _split_price(line: str) -> tuple[str, int | None]:
     m = _PRICE.search(line)
     if not m:
         return line, None
-    return line[: m.start()].strip(" ¥\\:|・\"'"), int(re.sub(r"\D", "", m.group(1)))
+    return line[: m.start()].strip(" ¥\\:|・、。,.\"'"), int(re.sub(r"\D", "", m.group(1)))
 
 
 def _flush(name: str | None, out: Extraction, knowledge: Knowledge) -> None:

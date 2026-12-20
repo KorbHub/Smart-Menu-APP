@@ -16,8 +16,12 @@ def check_menu_text(menu_text: str, diets: list[str], allergens: list[str]) -> d
     k = default_knowledge()
     unknown = [d for d in diets if d not in k.diets] + [a for a in allergens if a not in k.tags]
     if unknown or not (diets or allergens):
-        return {"error": "unknown or missing needs", "unknown": unknown,
-                "diets": sorted(k.diets), "allergens": sorted(k.tags)}
+        return {
+            "error": "unknown or missing needs",
+            "unknown": unknown,
+            "diets": sorted(k.diets),
+            "allergens": sorted(k.tags),
+        }
     needs = k.needs(diets, allergens)
     report = run(needs, text=menu_text)
     return {

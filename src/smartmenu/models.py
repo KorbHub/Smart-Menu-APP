@@ -19,8 +19,9 @@ class Verdict(StrEnum):
 class MenuItem(BaseModel):
     name: str
     price_yen: int | None = None
-    # False when a model returned a name that the second reader could not find on the page.
-    grounded: bool = True
+    # Set when a model read the photo too. A dish is only cleared if both readers agree on it.
+    seen_by_both: bool = True
+    other_reading: str | None = None
 
 
 class Extraction(BaseModel):
@@ -75,8 +76,8 @@ class Trace(BaseModel):
     output_tokens: int = 0
     ms: dict[str, float] = Field(default_factory=dict)
     items: int = 0
-    ungrounded_items: int = 0
-    added_back_items: int = 0
+    one_reader_items: int = 0
+    disputed_items: int = 0
 
 
 class Report(BaseModel):

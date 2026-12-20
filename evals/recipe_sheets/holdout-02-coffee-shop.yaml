@@ -1,0 +1,15 @@
+# What one restaurant would fill in: each dish, what is always in it, what is sometimes in it.
+# Ingredients must come from src/smartmenu/data/ingredients.yaml. This restaurant is invented.
+blend_coffee:   {ja: [ブレンドコーヒー], en: House coffee, always: [plant_only]}
+cafe_au_lait:   {ja: [カフェオレ], en: Coffee with milk, always: [milk]}
+cream_soda:     {ja: [クリームソーダ], en: Melon soda with ice cream, always: [ice_cream]}
+mixed_sandwich: {ja: [ミックスサンド], en: Ham and egg sandwich, always: [bread, egg, ham, mayonnaise], often: [tuna, butter]}
+egg_sandwich:   {ja: [たまごサンド], en: Egg sandwich, always: [bread, egg, mayonnaise], often: [butter]}
+cheese_toast:   {ja: [チーズトースト], en: Cheese toast, always: [bread, cheese]}
+pizza_toast:    {ja: [ピザトースト], en: Pizza toast, always: [bread, cheese], often: [sausage, bacon]}
+dry_curry:      {ja: [ドライカレー], en: Dry curry with mince, always: [rice, vegetables], often: [mixed_mince, curry_roux, butter]}
+shrimp_pilaf:   {ja: [エビピラフ], en: Shrimp pilaf, always: [rice, shrimp], often: [butter, chicken_stock, cooking_sake]}
+meat_sauce:     {ja: [ミートソーススパゲティ], en: Spaghetti with meat sauce, always: [pasta, mixed_mince], often: [cheese, cooking_sake, demi_glace]}
+pancakes:       {ja: [ホットケーキ], en: Pancakes, always: [cake_batter], often: [butter, honey]}
+choc_parfait:   {ja: [チョコレートパフェ], en: Chocolate parfait, always: [ice_cream, cream], often: [banana, almond, peanut, gelatin]}
+coffee_jelly:   {ja: [コーヒーゼリー], en: Coffee jelly, always: [plant_only], often: [gelatin, cream]}

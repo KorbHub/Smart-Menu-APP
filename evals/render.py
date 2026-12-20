@@ -34,9 +34,10 @@ def like_a_phone_photo(image: Image.Image, seed: int) -> Image.Image:
     w, h = image.size
     lean = rnd.uniform(0.01, 0.03)
     image = image.rotate(rnd.uniform(-1.5, 1.5), expand=True, fillcolor="#6d5a48", resample=3)
-    image = image.transform((w, h), Image.PERSPECTIVE, (1, lean, 0, 0, 1 + lean, 0, 0, lean / w), 3,
-                            fillcolor="#6d5a48")
-    shade = Image.linear_gradient("L").rotate(90).resize((w, h)).point(lambda v: 130 + v * 125 // 255)
+    tilt = (1, lean, 0, 0, 1 + lean, 0, 0, lean / w)
+    image = image.transform((w, h), Image.PERSPECTIVE, tilt, 3, fillcolor="#6d5a48")
+    shade = Image.linear_gradient("L").rotate(90).resize((w, h))
+    shade = shade.point(lambda v: 130 + v * 125 // 255)
     image = ImageChops.multiply(image, Image.merge("RGB", [shade] * 3))
     image = image.resize((w * 2 // 3, h * 2 // 3), 3).filter(ImageFilter.GaussianBlur(0.8))
     noise = Image.effect_noise(image.size, 22)

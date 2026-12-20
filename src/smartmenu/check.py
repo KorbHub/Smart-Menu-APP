@@ -10,7 +10,11 @@ from .knowledge import Knowledge
 from .models import Evidence, ItemResult, Match, MenuItem, Needs, Verdict
 
 
-def check(item: MenuItem, match: Match, needs: Needs, knowledge: Knowledge) -> ItemResult:
+def check(item: MenuItem, needs: Needs, knowledge: Knowledge) -> ItemResult:
+    match = knowledge.match(item.name)
+    if item.other_reading:  # the readers disagree, so whatever either name implies counts
+        match.evidence += knowledge.match(item.other_reading).evidence
+
     sure = [e for e in match.evidence if e.tag in needs.avoid and e.level == "contains"]
     unsure = [e for e in match.evidence if e.tag in needs.avoid and e.level == "may"]
     unsure += [e for e in match.evidence if e.tag in needs.ask]
@@ -30,8 +34,10 @@ def check(item: MenuItem, match: Match, needs: Needs, knowledge: Knowledge) -> I
 def _doubts(item: MenuItem, match: Match, knowledge: Knowledge) -> list[str]:
     """Reasons not to clear a dish that have nothing to do with a listed ingredient."""
     doubts = []
-    if not item.grounded:
-        doubts.append("The second reader could not find this name on the menu.")
+    if not item.seen_by_both:
+        doubts.append("Only one of our two readers saw this dish.")
+    if item.other_reading:
+        doubts.append(f"Our two readers disagree. It may say {item.other_reading}.")
     if match.method == "none":
         doubts.append("This dish is not in our list, so we do not know what is in it.")
     elif match.method == "similar":

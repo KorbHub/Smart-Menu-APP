@@ -8,7 +8,7 @@ This is the retrieval step. It fails in three ways, and each has its own answer:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cached_property, lru_cache
 from pathlib import Path
 
@@ -32,6 +32,24 @@ class Knowledge:
     ingredients: dict = field(default_factory=lambda: _load("ingredients"))
     dishes: dict = field(default_factory=lambda: _load("dishes"))
     modifiers: dict = field(default_factory=lambda: _load("modifiers"))
+
+    def with_recipes(self, sheet: dict) -> Knowledge:
+        """Add one restaurant's own recipes. They win over the general list.
+
+        Same format as dishes.yaml. An ingredient we have no tags for is an error, because
+        ignoring it would hide whatever it contains.
+        """
+        for dish, d in sheet.items():
+            unknown = {*d["always"], *d.get("often", [])} - self.ingredients.keys()
+            if unknown:
+                raise ValueError(f"{dish}: unknown ingredients {sorted(unknown)}")
+        printed = {fold(ja) for d in sheet.values() for ja in d["ja"]}
+        general = {
+            dish: d | {"ja": kept}
+            for dish, d in self.dishes.items()
+            if (kept := [ja for ja in d["ja"] if fold(ja) not in printed])
+        }
+        return replace(self, dishes=general | sheet)
 
     # ---- what a person avoids
 
@@ -118,7 +136,8 @@ class Knowledge:
         return rest.strip("|()[]「」、, ")
 
     def _closest(self, name: str) -> str | None:
-        score, dish = max((similarity(name, ja), d) for d, v in self.dishes.items() for ja in v["ja"])
+        names = [(ja, dish) for dish, d in self.dishes.items() for ja in d["ja"]]
+        score, dish = max((similarity(name, ja), dish) for ja, dish in names)
         return dish if score >= SIMILAR_ENOUGH else None
 
     def _printed_ingredients(self, name: str) -> list[Evidence]:

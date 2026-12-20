@@ -28,9 +28,7 @@ def fold(text: str) -> str:
     """
     text = to_hiragana(clean(text)).replace(" ", "").lower()
     decomposed = unicodedata.normalize("NFD", text)
-    return unicodedata.normalize(
-        "NFC", "".join(c for c in decomposed if c not in "\u3099\u309a")
-    )
+    return unicodedata.normalize("NFC", "".join(c for c in decomposed if c not in "\u3099\u309a"))
 
 
 def similarity(a: str, b: str) -> float:

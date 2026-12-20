@@ -62,6 +62,7 @@ crab:             {en: crab, ja: かに, contains: [crab], words: [かに, カ�
 squid:            {en: squid, ja: いか, contains: [squid], words: [いか, イカ, 烏賊]}
 octopus:          {en: octopus, ja: たこ, contains: [shellfish], words: [たこ, タコ, 蛸]}
 shellfish:        {en: shellfish, ja: 貝類, contains: [shellfish], words: [牡蠣, カキフライ, あさり, 帆立, ホタテ, はまぐり]}
+abalone:          {en: abalone, ja: あわび, contains: [abalone], words: [あわび, アワビ, 鮑]}
 mixed_seafood:    {en: mixed seafood, ja: 魚介, contains: [fish], may: [shrimp, crab, squid, shellfish, salmon, salmon_roe, mackerel], words: [海鮮, 魚介, シーフード, 刺身]}
 nori:             {en: nori seaweed, ja: 海苔, may: [shrimp, crab], words: [海苔, のり]}
 
