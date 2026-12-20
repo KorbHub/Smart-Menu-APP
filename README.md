@@ -2,7 +2,9 @@
 
 **Show it a Japanese menu. It tells you what to avoid, what to ask the staff, and never says "safe".**
 
-Dashi is fish stock, and it is in dishes whose names say nothing about fish: rolled omelette, udon, miso soup. Mirin is alcohol. Japan requires allergen labels on packaged food but [not on restaurant meals](https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/07_r8_insyokuten_foodallergy), so a visitor with an allergy or a halal diet often has no way to know.
+This is a small, complete example of forward deployed work: two interviews, a first version that missed them, a rebuild with evals, and a plan for one restaurant.
+
+Dashi is fish stock, and it is in dishes whose names say nothing about fish: rolled omelette, udon, miso soup. Mirin contains alcohol. Japan requires allergen labels on packaged food but [not on restaurant meals](https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/07_r8_insyokuten_foodallergy), so a visitor with an allergy or a halal diet often has no way to know.
 
 ![The demo: a menu photo on the left, dishes sorted into avoid, ask and no known conflict on the right](docs/img/demo.png)
 
@@ -27,7 +29,7 @@ It would not.
 | The nutrition API could not work out "Beef Curry" and returned weight 0. It still sent back the labels `WHEAT_FREE`, `DAIRY_FREE` and `KOSHER`. | We read "no information" as "no problem". Japanese curry is normally thickened with wheat. |
 | Our menu said `WHEAT-FREE` and the API said `WHEAT_FREE`. | No "-free" filter could ever match. This also hid the first fault. |
 | One of our two interviewees needed halal. | Halal was not in the list of choices. |
-| Nothing was measured. | We found none of this before the demo. |
+| There was no test set. | Nothing in the repo could have caught any of this. |
 
 [`tests/test_2023_replay.py`](tests/test_2023_replay.py) replays all of it from the saved files.
 

@@ -28,7 +28,7 @@ One dish is 13 checks, one for each person. When the app does not say "avoid" wh
 **First run on the held-back menus.** The rules and the dish list were committed first, then the menus and labels, then the run. Nothing was wrongly cleared. The app cleared 8% of what it could have. Only 4 of the 38 dishes were in the list, against 39 of 41 in the dev menus. One dish in one phone picture was counted as lost: エビピラフ was read as 玉ラフ.
 
 **Changes after that run.** They came from looking at the held-back pictures, so the picture scores are no longer a clean test. The text scores did not move.
-- Tilted photos are straightened and the table around the paper is ignored. On one picture, tilt had merged 15 rows into 9, which would have hidden skipped dishes. The row count now matches the printed rows on all 14 pictures.
+- Tilted photos are straightened and the table around the paper is ignored. On one picture, the dark edge of the table had merged 15 rows into 9, which would have hidden skipped dishes. The row count now matches the printed rows on all 14 pictures.
 - The scorer pairs a garbled name with its dish by price, as a person at the table would.
 
 **Planted faults.** Removing "fish" from dashi breaks the gate, so the scorer can fail. I also broke the code in five places to see if the tests noticed. Two got through: the rule for dishes not in the list, which a second rule covered, and the one that keeps "avoid" when two readers disagree. Both have tests now.

@@ -92,7 +92,8 @@ def _ask_for_input(k) -> bool:
         submitted = st.form_submit_button("Check this menu", type="primary")
     if not st.session_state.typed and not st.session_state.photo:
         st.image(str(_sample_picture()), caption="Generated sample, not a real restaurant")
-    st.caption("Your photo is read in memory and not saved. Your diet is never sent to a model.")
+    where = "sent to Anthropic's API to be read, and" if _model() else "read on this server and"
+    st.caption(f"Your photo is {where} not saved here. Your diet is never sent to a model.")
     return submitted
 
 

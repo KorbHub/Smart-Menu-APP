@@ -2,7 +2,7 @@
 
 ## The ask
 
-The 2023 hackathon brief was open: use the data to build something useful. We chose foreign visitors who cannot read a menu. Our slide promised "personalized menus based on food preference".
+The 2023 hackathon came with SoftBank's OCR data: everyday scenes from 12 countries. We pointed it at foreign visitors to Japan who cannot read a menu. Our slide promised "personalized menus based on food preference".
 
 ## Who we talked to
 
@@ -11,9 +11,9 @@ Both interviews are on slide 4 of [the 2023 deck](../legacy/2023/slides.pdf).
 | | What he told us | What that means for the product |
 |---|---|---|
 | A, a student from Thailand | He cannot eat fish. Ordering in the countryside is hard because so many dishes contain it. | The fish he needs to know about is mostly stock, which no menu prints. |
-| B, a visitor from Indonesia | He cannot find halal food, so he cooks instant noodles. | Pork is the easy half. Mirin and cooking sake are the half he cannot see. |
+| B, a visitor from Indonesia | Halal restaurants are hard to find, so he usually cooks for himself. | Pork is the easy half. Mirin and cooking sake are the half he cannot see. |
 
-Neither of them asked for recommendations. Both needed to know **what is in this dish, and whom to ask when nobody knows**.
+Neither answer is about recommendations. Both come down to **what is in this dish, and whom to ask when nobody knows**.
 
 ## What we built instead
 
@@ -26,13 +26,15 @@ Going back to the code and the saved notebook outputs:
 3. **Neither interviewee was served.** Halal was not a choice. Fish-free was, and could never match.
 4. **API keys were written in the source.** They now come from environment variables, and a test looks for keys in every tracked file.
 
-None of these needed a better model. All of them would have shown up in ten test cases.
+None of these needed a better model. A handful of test cases would have shown the first three.
 
 ## What I changed
 
 **The promise.** From "here is what you can eat" to "here is what to avoid and what to ask". The app never says a dish is safe, because it cannot see the kitchen.
 
 **The output.** The most useful screen is the card in Japanese for the staff. It names the stock, the sauces and the marinades, and prints the price next to each dish so that the staff can find it even when the camera misread the name.
+
+![The card for the staff, in Japanese, with the price beside each dish](img/staff-card.png)
 
 **What I cut.** Ten output languages, dish photos from image search, and the OCR retraining. None of them helped with the question the two people had. See [decisions](decisions.md).
 
