@@ -1,0 +1,7 @@
+# Words around a dish name that do not change what is in it.
+neutral: [特製, 自家製, 当店自慢の, 自慢の, 名物, 手作り, 手打ち, 昔ながらの, 本日の, 季節の, 大盛り, 大盛, 並盛, 並, 小, 中, 大, 特大, ハーフ, 単品, お得な, 人気, おすすめ, 新, 熱々, 冷やし, 温, 冷, "・", "の", "お"]
+# A set meal brings side dishes the menu does not print. Miso soup is the one that matters:
+# it puts fish stock into a meal whose name says nothing about fish.
+set_meal:
+  words: [定食, セット, 御膳, ランチ]
+  adds: [rice, miso, dashi, pickles]

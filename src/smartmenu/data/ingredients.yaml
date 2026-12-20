@@ -1,0 +1,104 @@
+# Ingredient -> tags. "contains" is certain, "may" is common but depends on the kitchen or brand.
+# "words" are spellings that can be printed inside a dish name. Keep them specific:
+# a short word that also appears inside other words causes false alarms.
+#
+# Written by hand from general cooking knowledge. Not checked by a dietitian.
+
+# stock, seasoning, sauces
+dashi:            {en: dashi stock, ja: だし, contains: [fish], may: [mackerel], words: [だし, 出汁, ダシ]}
+soy_sauce:        {en: soy sauce, ja: 醤油, contains: [soy, wheat], may: [alcohol], words: [醤油, しょうゆ, 正油]}
+mirin:            {en: mirin, ja: みりん, contains: [alcohol], words: [みりん]}
+cooking_sake:     {en: cooking sake, ja: 料理酒, contains: [alcohol], words: [酒蒸し]}
+miso:             {en: miso, ja: 味噌, contains: [soy], may: [alcohol], words: [味噌, みそ, ミソ]}
+brown_sauce:      {en: brown sauce, ja: ソース, may: [wheat, soy, apple, peach]}
+mayonnaise:       {en: mayonnaise, ja: マヨネーズ, contains: [egg], may: [soy, milk], words: [マヨ]}
+dressing:         {en: salad dressing, ja: ドレッシング, may: [soy, wheat, sesame, egg, milk, fish, apple]}
+demi_glace:       {en: demi-glace sauce, ja: デミグラスソース, contains: [wheat, beef], may: [alcohol, milk, pork, chicken, soy], words: [デミグラス, デミソース]}
+curry_roux:       {en: Japanese curry roux, ja: カレールウ, contains: [wheat], may: [milk, soy, beef, pork, chicken, apple, banana, sesame]}
+oyster_sauce:     {en: oyster sauce, ja: オイスターソース, contains: [shellfish], may: [soy, wheat], words: [オイスターソース]}
+chili_bean_paste: {en: chili bean paste, ja: 豆板醤, contains: [soy], may: [wheat]}
+chicken_stock:    {en: chicken stock, ja: 鶏ガラスープ, contains: [chicken], may: [pork, soy, wheat], words: [鶏ガラ, 鶏白湯]}
+pork_stock:       {en: pork bone stock, ja: 豚骨スープ, contains: [pork], may: [chicken], words: [豚骨, とんこつ]}
+lard:             {en: lard, ja: ラード, contains: [pork], words: [ラード]}
+sesame_oil:       {en: sesame oil, ja: ごま油, contains: [sesame]}
+sesame:           {en: sesame, ja: ごま, contains: [sesame], words: [ごま, 胡麻, ゴマ]}
+gelatin:          {en: gelatin, ja: ゼラチン, contains: [gelatin], may: [pork, beef], words: [ゼリー, ゼラチン]}
+honey:            {en: honey, ja: はちみつ, contains: [honey], words: [はちみつ, 蜂蜜, ハチミツ, ハニー]}
+
+# noodles, flour, bread, rice
+udon_noodles:     {en: udon noodles, ja: うどん, contains: [wheat]}
+soba_noodles:     {en: soba noodles, ja: そば, contains: [buckwheat], may: [wheat]}
+ramen_noodles:    {en: ramen noodles, ja: 中華麺, contains: [wheat], may: [egg]}
+pasta:            {en: pasta, ja: パスタ, contains: [wheat], may: [egg], words: [パスタ, スパゲ, スパゲティ, ペンネ, マカロニ]}
+bread:            {en: bread, ja: パン, contains: [wheat], may: [milk, egg, soy], words: [トースト, サンド, 食パン]}
+flour:            {en: wheat flour, ja: 小麦粉, contains: [wheat], words: [小麦]}
+panko:            {en: breadcrumbs, ja: パン粉, contains: [wheat], may: [milk, egg, soy]}
+fry_batter:       {en: flour and egg batter, ja: 衣, contains: [wheat, egg], words: [フライ定食, 天ぷら, 天婦羅]}
+dumpling_wrapper: {en: dumpling wrapper, ja: 皮, contains: [wheat]}
+rice:             {en: rice, ja: ご飯}
+sushi_rice:       {en: sushi rice, ja: 酢飯, may: [alcohol]}
+
+# meat
+beef:             {en: beef, ja: 牛肉, contains: [beef], words: [牛, ビーフ, 和牛, カルビ, ハラミ, ステーキ]}
+pork:             {en: pork, ja: 豚肉, contains: [pork], words: [豚, ポーク, チャーシュー, 叉焼, トンカツ, とんかつ, ロースカツ]}
+chicken:          {en: chicken, ja: 鶏肉, contains: [chicken], words: [鶏, チキン, 若鶏, 地鶏, とり天, 手羽, つくね]}
+mixed_mince:      {en: mixed beef and pork mince, ja: 合いびき肉, contains: [beef, pork]}
+bacon:            {en: bacon, ja: ベーコン, contains: [pork], may: [milk, egg, soy], words: [ベーコン]}
+ham:              {en: ham, ja: ハム, contains: [pork], may: [milk, egg, soy], words: [ハムエッグ, ハムサラダ, 生ハム, ハムカツ]}
+sausage:          {en: sausage, ja: ソーセージ, contains: [pork], may: [beef, chicken, milk, egg, soy], words: [ソーセージ, ウインナー, ウィンナー]}
+
+# fish and seafood
+tuna:             {en: tuna, ja: まぐろ, contains: [fish], words: [まぐろ, マグロ, 鮪, ツナ]}
+salmon:           {en: salmon, ja: 鮭, contains: [fish, salmon], words: [鮭, サーモン, しゃけ]}
+mackerel:         {en: mackerel, ja: 鯖, contains: [fish, mackerel], words: [鯖, さば, サバ]}
+white_fish:       {en: fish, ja: 魚, contains: [fish], words: [魚, 鯛, 鰤, ぶり, ブリ, 鯵, アジフライ, 秋刀魚, さんま, 鱈, しらす, 穴子, あなご]}
+eel:              {en: eel, ja: うなぎ, contains: [fish], words: [うなぎ, 鰻]}
+bonito_flakes:    {en: bonito flakes, ja: かつお節, contains: [fish], words: [かつお, 鰹, おかか]}
+fish_cake:        {en: fish cake, ja: かまぼこ・ちくわ, contains: [fish], may: [egg, wheat, shrimp, crab], words: [かまぼこ, ちくわ, さつま揚げ, はんぺん]}
+cod_roe:          {en: spicy cod roe, ja: 明太子・たらこ, contains: [fish], may: [alcohol, soy, wheat], words: [明太子, たらこ]}
+salmon_roe:       {en: salmon roe, ja: いくら, contains: [salmon_roe, fish], may: [soy, wheat, alcohol], words: [いくら, イクラ]}
+shrimp:           {en: shrimp, ja: 海老, contains: [shrimp], words: [海老, えび, エビ, 桜えび]}
+crab:             {en: crab, ja: かに, contains: [crab], words: [かに, カニ, 蟹]}
+squid:            {en: squid, ja: いか, contains: [squid], words: [いか, イカ, 烏賊]}
+octopus:          {en: octopus, ja: たこ, contains: [shellfish], words: [たこ, タコ, 蛸]}
+shellfish:        {en: shellfish, ja: 貝類, contains: [shellfish], words: [牡蠣, カキフライ, あさり, 帆立, ホタテ, はまぐり]}
+mixed_seafood:    {en: mixed seafood, ja: 魚介, contains: [fish], may: [shrimp, crab, squid, shellfish, salmon, salmon_roe, mackerel], words: [海鮮, 魚介, シーフード, 刺身]}
+nori:             {en: nori seaweed, ja: 海苔, may: [shrimp, crab], words: [海苔, のり]}
+
+# egg, dairy, soy
+egg:              {en: egg, ja: 卵, contains: [egg], words: [卵, 玉子, たまご, 月見, 目玉焼き, エッグ, オムレツ]}
+milk:             {en: milk, ja: 牛乳, contains: [milk], words: [ミルク, 牛乳, ラテ, カフェオレ]}
+cheese:           {en: cheese, ja: チーズ, contains: [milk], words: [チーズ]}
+butter:           {en: butter, ja: バター, contains: [milk], words: [バター]}
+cream:            {en: cream, ja: クリーム, contains: [milk], words: [クリーム, グラタン, ドリア]}
+tofu:             {en: tofu, ja: 豆腐, contains: [soy], words: [豆腐, 冷奴]}
+fried_tofu:       {en: fried tofu, ja: 油揚げ, contains: [soy], words: [油揚げ, 厚揚げ, いなり, きつね]}
+natto:            {en: natto, ja: 納豆, contains: [soy], words: [納豆]}
+soybeans:         {en: soybeans, ja: 大豆, contains: [soy], words: [枝豆, 大豆, きなこ, 豆乳]}
+
+# vegetables, fruit, nuts
+potato:           {en: potato, ja: じゃがいも}
+vegetables:       {en: vegetables, ja: 野菜}
+konnyaku:         {en: konnyaku, ja: こんにゃく}
+yam:              {en: grated yam, ja: とろろ, contains: [yam], words: [とろろ, 山芋, 山かけ, 長芋]}
+pickles:          {en: Japanese pickles, ja: 漬物, may: [soy, wheat, fish, alcohol]}
+umeboshi:         {en: pickled plum, ja: 梅干し, may: [honey, fish, soy]}
+apple:            {en: apple, ja: りんご, contains: [apple], words: [りんご, リンゴ, アップル]}
+banana:           {en: banana, ja: バナナ, contains: [banana], words: [バナナ]}
+orange:           {en: orange, ja: オレンジ, contains: [orange], words: [オレンジ]}
+peach:            {en: peach, ja: もも, contains: [peach], words: [桃, ピーチ]}
+kiwi:             {en: kiwi fruit, ja: キウイ, contains: [kiwi], words: [キウイ]}
+peanut:           {en: peanut, ja: ピーナッツ, contains: [peanut], words: [ピーナッツ, 落花生]}
+walnut:           {en: walnut, ja: くるみ, contains: [walnut], words: [くるみ, クルミ, 胡桃]}
+cashew:           {en: cashew nut, ja: カシューナッツ, contains: [cashew], words: [カシュー]}
+almond:           {en: almond, ja: アーモンド, contains: [almond], words: [アーモンド]}
+pistachio:        {en: pistachio, ja: ピスタチオ, contains: [pistachio], words: [ピスタチオ]}
+macadamia:        {en: macadamia nut, ja: マカダミアナッツ, contains: [macadamia], words: [マカダミア]}
+
+# desserts and drinks
+ice_cream:        {en: ice cream, ja: アイス, contains: [milk], may: [egg, wheat, soy], words: [アイス, パフェ, ソフトクリーム]}
+custard:          {en: custard, ja: カスタード, contains: [egg, milk], words: [カスタード]}
+cake_batter:      {en: cake batter, ja: 生地, contains: [wheat, egg, milk], words: [ケーキ, ワッフル]}
+alcohol_drink:    {en: alcoholic drink, ja: お酒, contains: [alcohol], words: [ビール, 日本酒, 焼酎, ワイン, ハイボール, サワー, 梅酒, 酎ハイ, カクテル]}
+beer:             {en: beer, ja: ビール, contains: [alcohol], may: [wheat]}
+plant_only:       {en: plants and sugar only, ja: 植物性}

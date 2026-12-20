@@ -1,0 +1,36 @@
+# What a person may need to avoid. "mandatory" and "recommended" follow the lists of
+# Japan's Consumer Affairs Agency as revised on 1 April 2026 (9 + 20 items).
+# "other" tags are not on those lists but matter for diets.
+shrimp:      {en: shrimp, ja: えび, list: mandatory}
+crab:        {en: crab, ja: かに, list: mandatory}
+cashew:      {en: cashew nut, ja: カシューナッツ, list: mandatory}
+walnut:      {en: walnut, ja: くるみ, list: mandatory}
+wheat:       {en: wheat, ja: 小麦, list: mandatory}
+buckwheat:   {en: buckwheat (soba), ja: そば, list: mandatory}
+egg:         {en: egg, ja: 卵, list: mandatory}
+milk:        {en: milk, ja: 乳, list: mandatory}
+peanut:      {en: peanut, ja: 落花生（ピーナッツ）, list: mandatory}
+almond:      {en: almond, ja: アーモンド, list: recommended}
+abalone:     {en: abalone, ja: あわび, list: recommended}
+squid:       {en: squid, ja: いか, list: recommended}
+salmon_roe:  {en: salmon roe, ja: いくら, list: recommended}
+orange:      {en: orange, ja: オレンジ, list: recommended}
+kiwi:        {en: kiwi fruit, ja: キウイフルーツ, list: recommended}
+beef:        {en: beef, ja: 牛肉, list: recommended}
+sesame:      {en: sesame, ja: ごま, list: recommended}
+salmon:      {en: salmon, ja: さけ, list: recommended}
+mackerel:    {en: mackerel, ja: さば, list: recommended}
+soy:         {en: soybean, ja: 大豆, list: recommended}
+chicken:     {en: chicken, ja: 鶏肉, list: recommended}
+banana:      {en: banana, ja: バナナ, list: recommended}
+pistachio:   {en: pistachio, ja: ピスタチオ, list: recommended}
+pork:        {en: pork, ja: 豚肉, list: recommended}
+macadamia:   {en: macadamia nut, ja: マカダミアナッツ, list: recommended}
+peach:       {en: peach, ja: もも, list: recommended}
+yam:         {en: yam, ja: やまいも, list: recommended}
+apple:       {en: apple, ja: りんご, list: recommended}
+gelatin:     {en: gelatin, ja: ゼラチン, list: recommended}
+fish:        {en: fish, ja: 魚（だしを含む）, list: other}
+shellfish:   {en: "octopus, clams, oysters, scallops", ja: たこ・貝類, list: other}
+alcohol:     {en: alcohol, ja: アルコール（料理酒・みりんを含む）, list: other}
+honey:       {en: honey, ja: はちみつ, list: other}

@@ -1,0 +1,26 @@
+split: dev
+title: 定食屋
+lines:
+  - "■ 定食（ご飯・味噌汁・漬物付き）"
+  - "とんかつ定食 980円"
+  - "生姜焼き定食 900円"
+  - "鯖の塩焼き定食 880円"
+  - "唐揚げ定食 850円"
+  - "ハンバーグ定食 920円"
+  - "■ 単品"
+  - "冷奴 250円"
+  - "納豆 120円"
+  - "味噌汁 150円"
+  - "白ご飯 200円"
+  - "枝豆 350円"
+dishes:
+  とんかつ定食: {contains: [pork, wheat, egg, fish, soy], may: [milk, alcohol, apple, peach]}
+  生姜焼き定食: {contains: [pork, wheat, soy, fish], may: [alcohol, apple]}
+  鯖の塩焼き定食: {contains: [fish, mackerel, soy], may: [wheat, alcohol]}
+  唐揚げ定食: {contains: [chicken, wheat, soy, fish], may: [egg, alcohol, sesame]}
+  ハンバーグ定食: {contains: [beef, pork, egg, wheat, fish, soy], may: [milk, alcohol, chicken]}
+  冷奴: {contains: [soy, wheat], may: [fish, alcohol]}
+  納豆: {contains: [soy], may: [wheat, fish, alcohol]}
+  味噌汁: {contains: [soy, fish], may: [alcohol, mackerel, shellfish]}
+  白ご飯: {contains: [], may: []}
+  枝豆: {contains: [soy], may: []}

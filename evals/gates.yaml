@@ -1,0 +1,4 @@
+# A release is blocked if any of these is broken.
+dev, text:
+  wrongly cleared: {max: 0}
+  dish lost without a warning: {max: 0}

@@ -1,3 +1,10 @@
+"""The 2023 hackathon app, kept as it was apart from two things: the API keys that were written
+in this file now come from environment variables, and this note was added.
+
+It is here for the story, not to be run. See docs/case-study.md for what was wrong with it.
+"""
+import os
+
 import easyocr as ocr  #OCR
 import streamlit as st  #Web App
 from PIL import Image #Image Processing
@@ -42,7 +49,7 @@ def menu_search(menu):
       "q": menu,
       "tbm": "isch",
       "ijn": "0",
-      "api_key": "KEY_REMOVED"
+      "api_key": os.environ["SERPAPI_KEY"]
     }
     search = GoogleSearch(params)
     results = search.get_dict()
@@ -56,8 +63,8 @@ def nutrient_search(menu):
     # Define the endpoint and parameters for the API request
     endpoint = 'https://api.edamam.com/api/nutrition-data'
     params = {
-        'app_id': 'KEY_REMOVED',
-        'app_key': 'KEY_REMOVED',
+        'app_id': os.environ["EDAMAM_NUTRITION_ID"],
+        'app_key': os.environ["EDAMAM_NUTRITION_KEY"],
         'ingr': menu
     }
 
@@ -80,8 +87,8 @@ def url_to_image_bytes(url):
 
 def ingredients(name):
     # Define your API credentials
-    app_id = 'KEY_REMOVED'
-    app_key = 'KEY_REMOVED	'
+    app_id = os.environ["EDAMAM_RECIPE_ID"]
+    app_key = os.environ["EDAMAM_RECIPE_KEY"]
 
     # Define the base URL for the Edamam Recipe Search API
     base_url = 'https://api.edamam.com/search'

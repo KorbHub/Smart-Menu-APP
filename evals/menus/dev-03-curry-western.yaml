@@ -1,0 +1,27 @@
+split: dev
+title: カレーと洋食の店
+lines:
+  - "カレーライス各種"
+  - "ビーフカレー ¥900"
+  - "カツカレー ¥1,050"
+  - "野菜カレー ¥850"
+  - "洋食"
+  - "オムライス ¥950"
+  - "ナポリタン ¥880"
+  - "エビフライ ¥1,200"
+  - "グリーンサラダ ¥400"
+  - "フライドポテト ¥380"
+  - "デザート"
+  - "プリン ¥420"
+  - "バニラアイス ¥350"
+dishes:
+  ビーフカレー: {contains: [beef, wheat], may: [milk, soy, pork, chicken, apple, banana, sesame]}
+  カツカレー: {contains: [pork, wheat, egg], may: [milk, soy, beef, chicken, apple, banana]}
+  野菜カレー: {contains: [wheat], may: [milk, soy, beef, pork, chicken, apple, banana]}
+  オムライス: {contains: [egg], may: [chicken, milk, pork, beef, wheat, alcohol]}
+  ナポリタン: {contains: [wheat, pork], may: [milk, egg, soy, beef, chicken]}
+  エビフライ: {contains: [shrimp, wheat, egg], may: [milk, soy]}
+  グリーンサラダ: {contains: [], may: [soy, wheat, egg, milk, fish, sesame]}
+  フライドポテト: {contains: [], may: [pork, wheat]}
+  プリン: {contains: [egg, milk], may: [gelatin]}
+  バニラアイス: {contains: [milk], may: [egg]}
