@@ -1,6 +1,6 @@
 # split: dev = used while building. holdout = written after the rules were frozen.
 # Each dish: what the usual recipe contains, and what it may contain depending on the kitchen.
-# Labels are by hand, from general cooking knowledge. The restaurants are invented.
+# Labels were drafted with Claude from general cooking knowledge, and nobody has checked them. The restaurants are invented.
 split: dev
 title: うどん・そば処
 lines:

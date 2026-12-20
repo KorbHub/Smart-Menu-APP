@@ -2,7 +2,7 @@
 # "words" are spellings that can be printed inside a dish name. Keep them specific:
 # a short word that also appears inside other words causes false alarms.
 #
-# Written by hand from general cooking knowledge. Not checked by a dietitian.
+# Drafted with Claude from general cooking knowledge. Not checked by a dietitian or a restaurant.
 
 # stock, seasoning, sauces
 dashi:            {en: dashi stock, ja: だし, contains: [fish], may: [mackerel], words: [だし, 出汁, ダシ]}

@@ -43,9 +43,9 @@ Each check is one dish for one person: four diets, plus one person for each of t
 | **Wrongly cleared** | **0** | **0** | **105** |
 | Cleared when it should | 91% | **8%** | 99% |
 
-The rules were frozen in a commit before I wrote the held-back menus. The last column is the 2023 habit applied to the same menus.
+The rules were frozen in a commit before the held-back menus were written. The last column is the 2023 habit applied to the same menus.
 
-**The 8% is the honest problem.** In a new restaurant the app is careful but not yet useful, because its list has 65 dishes and it answers "ask the staff" for the rest. A better model would not fix that. The restaurant's own recipes would: with a 13-line [recipe sheet](evals/recipe_sheets/holdout-02-coffee-shop.yaml), the coffee shop menu goes from 0% to 99% cleared, still with nothing wrongly cleared. I wrote both the sheet and the labels, so that shows the mechanism works, not how a real kitchen would do.
+**The 8% is the honest problem.** In a new restaurant the app is careful but not yet useful, because its list has 65 dishes and it answers "ask the staff" for the rest. A better model would not fix that. The restaurant's own recipes would: with a 13-line [recipe sheet](evals/recipe_sheets/holdout-02-coffee-shop.yaml), the coffee shop menu goes from 0% to 99% cleared, still with nothing wrongly cleared. The sheet and the labels come from the same source, so that shows the mechanism works, not how a real kitchen would do.
 
 All numbers, including photos: [`docs/eval-log.md`](docs/eval-log.md).
 
@@ -82,10 +82,12 @@ flowchart LR
 
 ## Limits
 
-- **Not for real use yet.** The dish list and the test labels are mine, from general cooking knowledge. No dietitian or restaurant has checked them.
+- **Not for real use yet.** The dish list and the test labels were drafted with Claude from general cooking knowledge. No dietitian or restaurant has checked them.
 - **No live model has been scored.** The model path is written and tested against a stand-in. Every number here is from the offline reader.
 - **No real photos.** The test pictures are generated, with one column of printed text. Handwriting, vertical text and several columns are untested.
 - **It cannot see the kitchen.** Shared oil and tools are a question on the staff card, not something the app knows.
+
+The rebuild was done with Claude as a coding assistant.
 
 ## Commands
 

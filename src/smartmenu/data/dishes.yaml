@@ -1,7 +1,7 @@
 # Dish -> ingredients. "always" is the usual recipe, "often" is common but varies by kitchen.
 # Tags are never written here. They come from ingredients.yaml, so a fix there reaches every dish.
 #
-# Written by hand from general cooking knowledge. Not checked by a dietitian.
+# Drafted with Claude from general cooking knowledge. Not checked by a dietitian or a restaurant.
 
 # udon and soba
 kake_udon:      {ja: [かけうどん, 素うどん, うどん], en: Plain udon in hot broth, always: [udon_noodles, dashi, soy_sauce], often: [mirin, cooking_sake, fish_cake]}
