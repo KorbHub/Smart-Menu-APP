@@ -1,0 +1,83 @@
+# Dish -> ingredients. "always" is the usual recipe, "often" is common but varies by kitchen.
+# Tags are never written here. They come from ingredients.yaml, so a fix there reaches every dish.
+#
+# Drafted with Claude from general cooking knowledge. Not checked by a dietitian or a restaurant.
+
+# udon and soba
+kake_udon:      {ja: [かけうどん, 素うどん, うどん], en: Plain udon in hot broth, always: [udon_noodles, dashi, soy_sauce], often: [mirin, cooking_sake, fish_cake]}
+kitsune_udon:   {ja: [きつねうどん], en: Udon with sweet fried tofu, always: [udon_noodles, dashi, soy_sauce, fried_tofu], often: [mirin, cooking_sake, fish_cake]}
+tempura_udon:   {ja: [天ぷらうどん, 海老天うどん], en: Udon with tempura, always: [udon_noodles, dashi, soy_sauce, fry_batter, shrimp], often: [mirin, cooking_sake, squid, fish_cake]}
+curry_udon:     {ja: [カレーうどん], en: Udon in curry broth, always: [udon_noodles, dashi, soy_sauce, curry_roux], often: [pork, beef, chicken, mirin]}
+kake_soba:      {ja: [かけそば, 温かいそば], en: Plain soba in hot broth, always: [soba_noodles, dashi, soy_sauce], often: [mirin, cooking_sake, fish_cake]}
+zaru_soba:      {ja: [ざるそば, もりそば, せいろそば, 盛りそば], en: Cold soba with dipping sauce, always: [soba_noodles, dashi, soy_sauce, mirin], often: [nori]}
+tanuki_soba:    {ja: [たぬきそば], en: Soba with crispy tempura bits, always: [soba_noodles, dashi, soy_sauce, fry_batter], often: [mirin, cooking_sake, fish_cake, shrimp]}
+tsukimi_soba:   {ja: [月見そば], en: Soba with a raw egg, always: [soba_noodles, dashi, soy_sauce, egg], often: [mirin, cooking_sake, fish_cake, nori]}
+tempura_soba:   {ja: [天ぷらそば, 天そば], en: Soba with tempura, always: [soba_noodles, dashi, soy_sauce, fry_batter, shrimp], often: [mirin, cooking_sake, squid]}
+tororo_soba:    {ja: [とろろそば, 山かけそば], en: Soba with grated yam, always: [soba_noodles, dashi, soy_sauce, yam], often: [mirin, egg, nori]}
+
+# rice
+onigiri_salmon: {ja: [鮭おにぎり, おにぎり鮭], en: Rice ball with salmon, always: [rice, salmon], often: [nori]}
+onigiri_ume:    {ja: [梅おにぎり, おにぎり梅], en: Rice ball with pickled plum, always: [rice, umeboshi], often: [nori]}
+inari:          {ja: [いなり寿司, いなりずし, 稲荷寿司], en: Sushi rice in sweet fried tofu, always: [sushi_rice, fried_tofu, soy_sauce], often: [dashi, mirin, sesame]}
+oyakodon:       {ja: [親子丼], en: Chicken and egg on rice, always: [rice, chicken, egg, dashi, soy_sauce, mirin], often: [cooking_sake, nori]}
+katsudon:       {ja: [カツ丼, かつ丼], en: Pork cutlet and egg on rice, always: [rice, pork, fry_batter, panko, egg, dashi, soy_sauce], often: [mirin, cooking_sake, lard]}
+gyudon:         {ja: [牛丼], en: Simmered beef on rice, always: [rice, beef, soy_sauce, dashi], often: [mirin, cooking_sake, egg]}
+tendon:         {ja: [天丼], en: Tempura on rice, always: [rice, fry_batter, shrimp, dashi, soy_sauce], often: [mirin, squid, white_fish]}
+unaju:          {ja: [うな重, うな丼], en: Grilled eel on rice, always: [rice, eel, soy_sauce, mirin], often: [cooking_sake, dashi]}
+kaisendon:      {ja: [海鮮丼], en: Raw seafood on rice, always: [sushi_rice, mixed_seafood, soy_sauce], often: [egg, shrimp, squid, salmon_roe]}
+plain_rice:     {ja: [白ご飯, 白ごはん, ご飯, ごはん, ライス, 白米], en: Plain rice, always: [rice]}
+omurice:        {ja: [オムライス], en: Omelette over ketchup rice, always: [rice, egg], often: [chicken, butter, milk, ham, demi_glace]}
+
+# curry and Western-style dishes
+beef_curry:     {ja: [ビーフカレー], en: Beef curry with rice, always: [rice, curry_roux, beef], often: [butter, chicken_stock]}
+katsu_curry:    {ja: [カツカレー], en: Pork cutlet curry with rice, always: [rice, curry_roux, pork, fry_batter, panko], often: [lard, butter, chicken_stock]}
+veg_curry:      {ja: [野菜カレー], en: Vegetable curry with rice, always: [rice, curry_roux, vegetables], often: [butter, chicken_stock]}
+curry_rice:     {ja: [カレーライス, カレー], en: Curry with rice, always: [rice, curry_roux], often: [beef, pork, chicken, butter]}
+hamburg:        {ja: [ハンバーグ, ハンバーグステーキ], en: Hamburg steak, always: [mixed_mince, egg, panko], often: [milk, demi_glace, butter, soy_sauce]}
+napolitan:      {ja: [ナポリタン, スパゲティナポリタン], en: Ketchup spaghetti, always: [pasta, sausage], often: [bacon, ham, butter, cheese]}
+ebi_fry:        {ja: [エビフライ, 海老フライ, えびフライ], en: Deep-fried breaded shrimp, always: [shrimp, fry_batter, panko], often: [mayonnaise, brown_sauce]}
+cream_croquette: {ja: [クリームコロッケ], en: Creamy croquette, always: [fry_batter, panko, butter, milk], often: [crab, shrimp, ham]}
+croquette:      {ja: [コロッケ], en: Potato croquette, always: [potato, fry_batter, panko], often: [mixed_mince, butter, brown_sauce, lard]}
+green_salad:    {ja: [グリーンサラダ, 野菜サラダ, サラダ], en: Green salad, always: [vegetables, dressing]}
+potato_salad:   {ja: [ポテトサラダ, ポテサラ], en: Potato salad, always: [potato, mayonnaise], often: [ham, egg]}
+french_fries:   {ja: [フライドポテト, ポテトフライ], en: French fries, always: [potato], often: [lard, flour]}
+
+# set meal mains
+tonkatsu:       {ja: [とんかつ, トンカツ, ロースカツ, ヒレカツ], en: Pork cutlet, always: [pork, fry_batter, panko], often: [lard, brown_sauce]}
+shogayaki:      {ja: [生姜焼き, しょうが焼き, 豚生姜焼き], en: Pork fried with ginger, always: [pork, soy_sauce], often: [mirin, cooking_sake, apple]}
+saba_shioyaki:  {ja: [鯖の塩焼き, 鯖塩焼き, さばの塩焼き, サバ塩焼き], en: Salt-grilled mackerel, always: [mackerel], often: [cooking_sake]}
+yakizakana:     {ja: [焼き魚, 焼魚], en: Grilled fish of the day, always: [white_fish], often: [mackerel, salmon, cooking_sake, soy_sauce]}
+karaage:        {ja: [唐揚げ, 鶏の唐揚げ, から揚げ, 鶏唐揚げ, からあげ], en: Fried chicken, always: [chicken, soy_sauce], often: [flour, cooking_sake, egg, mirin, sesame_oil, mayonnaise]}
+hiyayakko:      {ja: [冷奴, 冷ややっこ], en: Cold tofu, always: [tofu, soy_sauce], often: [bonito_flakes]}
+natto_side:     {ja: [納豆], en: Fermented soybeans, always: [natto], often: [soy_sauce, dashi]}
+miso_soup:      {ja: [味噌汁, みそ汁, お味噌汁], en: Miso soup, always: [miso, dashi], often: [tofu, fried_tofu, shellfish]}
+
+# izakaya
+dashimaki:      {ja: [だし巻き卵, だし巻き玉子, だし巻き, 出汁巻き卵, 出汁巻き玉子], en: Rolled omelette with fish stock, always: [egg, dashi], often: [soy_sauce, mirin]}
+edamame:        {ja: [枝豆], en: Boiled green soybeans, always: [soybeans]}
+yakitori:       {ja: [焼き鳥, 焼鳥, やきとり, 焼き鳥盛り合わせ], en: Grilled chicken skewers, always: [chicken], often: [soy_sauce, mirin, cooking_sake, pork]}
+takoyaki:       {ja: [たこ焼き, たこ焼], en: Octopus dumplings, always: [octopus, flour, egg, dashi, bonito_flakes, brown_sauce], often: [mayonnaise, shrimp, yam, soy_sauce]}
+okonomiyaki:    {ja: [お好み焼き, お好み焼], en: Savoury cabbage pancake, always: [flour, egg, dashi, bonito_flakes, brown_sauce], often: [pork, yam, squid, shrimp, mayonnaise]}
+sashimi:        {ja: [刺身盛り合わせ, 刺身, お刺身, お造り], en: Assorted raw fish, always: [mixed_seafood, soy_sauce], often: [shrimp, squid, shellfish, salmon]}
+nikujaga:       {ja: [肉じゃが], en: Simmered meat and potatoes, always: [potato, soy_sauce, dashi], often: [beef, pork, mirin, cooking_sake, konnyaku]}
+agedashi_tofu:  {ja: [揚げ出し豆腐, 揚げだし豆腐], en: Fried tofu in broth, always: [tofu, dashi, soy_sauce, mirin], often: [flour, bonito_flakes]}
+chawanmushi:    {ja: [茶碗蒸し], en: Savoury steamed egg custard, always: [egg, dashi], often: [soy_sauce, mirin, shrimp, chicken, fish_cake]}
+tempura_mori:   {ja: [天ぷら盛り合わせ, 天ぷら, 天麩羅], en: Assorted tempura, always: [fry_batter, shrimp], often: [white_fish, squid, dashi, soy_sauce, mirin]}
+oden:           {ja: [おでん], en: Fish cakes and vegetables in broth, always: [dashi, soy_sauce, fish_cake, konnyaku], often: [egg, tofu, beef, octopus, mirin, cooking_sake]}
+sukiyaki:       {ja: [すき焼き, すきやき], en: Beef simmered in sweet soy sauce, always: [beef, soy_sauce, egg, tofu], often: [mirin, cooking_sake, dashi, udon_noodles]}
+draft_beer:     {ja: [生ビール, ビール, 瓶ビール], en: Beer, always: [beer]}
+
+# ramen, noodles, Chinese-style
+shoyu_ramen:    {ja: [醤油ラーメン, しょうゆラーメン, 中華そば, ラーメン], en: Soy sauce ramen, always: [ramen_noodles, soy_sauce, chicken_stock, pork], often: [pork_stock, dashi, egg, nori, lard, fish_cake]}
+miso_ramen:     {ja: [味噌ラーメン, みそラーメン], en: Miso ramen, always: [ramen_noodles, miso, pork_stock, pork], often: [lard, butter, egg, sesame, chicken_stock]}
+tonkotsu_ramen: {ja: [豚骨ラーメン, とんこつラーメン], en: Pork bone ramen, always: [ramen_noodles, pork_stock, pork], often: [soy_sauce, lard, egg, sesame, nori]}
+yakisoba:       {ja: [焼きそば, ソース焼きそば], en: "Fried noodles (wheat, despite the name)", always: [ramen_noodles, brown_sauce], often: [pork, squid, shrimp, bonito_flakes, oyster_sauce]}
+gyoza:          {ja: [焼き餃子, 餃子, ギョーザ], en: Pan-fried dumplings, always: [dumpling_wrapper, pork], often: [soy_sauce, sesame_oil, lard, oyster_sauce, shrimp, chicken_stock]}
+fried_rice:     {ja: [炒飯, チャーハン, 焼き飯], en: Fried rice, always: [rice, egg], often: [pork, shrimp, soy_sauce, lard, chicken_stock, crab, fish_cake]}
+
+# desserts and drinks
+purin:          {ja: [プリン, カスタードプリン], en: Custard pudding, always: [custard], often: [gelatin, cream]}
+vanilla_ice:    {ja: [バニラアイス, アイスクリーム], en: Vanilla ice cream, always: [ice_cream]}
+matcha_ice:     {ja: [抹茶アイス], en: Green tea ice cream, always: [ice_cream]}
+warabimochi:    {ja: [わらび餅, わらびもち], en: Starch jelly with roasted soybean flour, always: [soybeans]}
+green_tea:      {ja: [緑茶, お茶, 煎茶], en: Green tea, always: [plant_only]}

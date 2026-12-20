@@ -1,0 +1,19 @@
+# A diet is two sets of tags: "avoid" is a clear no, "ask" depends on how it was made.
+# The first two come from the people interviewed for the 2023 version.
+no_fish:
+  en: No fish, including fish stock
+  ja: 魚（かつおだしなどの魚のだしを含む）
+  avoid: [fish, salmon, mackerel, salmon_roe]
+halal:
+  en: Halal
+  ja: 豚肉、アルコール（料理酒・みりんを含む）、ハラールでない肉
+  avoid: [pork, alcohol]
+  ask: [beef, chicken, gelatin]
+vegetarian:
+  en: Vegetarian
+  ja: 肉、魚介類（だしを含む）
+  avoid: [beef, pork, chicken, fish, salmon, mackerel, salmon_roe, shrimp, crab, squid, abalone, shellfish, gelatin]
+vegan:
+  en: Vegan
+  ja: 肉、魚介類（だしを含む）、卵、乳製品、はちみつ
+  avoid: [beef, pork, chicken, fish, salmon, mackerel, salmon_roe, shrimp, crab, squid, abalone, shellfish, gelatin, egg, milk, honey]

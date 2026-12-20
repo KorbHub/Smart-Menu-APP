@@ -1,0 +1,30 @@
+split: holdout
+title: 町の中華食堂
+lines:
+  - "【麺・飯】"
+  - "ラーメン 680円"
+  - "冷やし中華 950円"
+  - "炒飯 750円"
+  - "天津飯 820円"
+  - "【一品】"
+  - "焼き餃子 480円"
+  - "麻婆豆腐 880円"
+  - "酢豚 980円"
+  - "エビチリ 1,100円"
+  - "レバニラ炒め 850円"
+  - "春巻き 520円"
+  - "棒棒鶏 720円"
+  - "杏仁豆腐 350円"
+dishes:
+  ラーメン: {contains: [wheat, soy, pork, chicken], may: [egg, fish, sesame, alcohol]}
+  冷やし中華: {contains: [wheat, egg, soy], may: [pork, sesame, shrimp, crab, fish, chicken]}
+  炒飯: {contains: [egg], may: [pork, soy, wheat, shrimp, fish, chicken]}
+  天津飯: {contains: [egg, soy, wheat], may: [crab, fish, chicken, sesame, alcohol, pork]}
+  焼き餃子: {contains: [wheat, pork], may: [soy, sesame, chicken, shellfish, shrimp, alcohol]}
+  麻婆豆腐: {contains: [soy, pork, wheat], may: [chicken, alcohol, sesame, beef, shellfish]}
+  酢豚: {contains: [pork, soy, wheat], may: [egg, alcohol, apple, chicken]}
+  エビチリ: {contains: [shrimp], may: [egg, soy, wheat, alcohol, chicken, sesame]}
+  レバニラ炒め: {contains: [pork, soy, wheat], may: [chicken, alcohol, shellfish, sesame]}
+  春巻き: {contains: [wheat, pork], may: [shrimp, soy, sesame, shellfish, egg, alcohol, chicken]}
+  棒棒鶏: {contains: [chicken, sesame], may: [soy, wheat, peanut, alcohol]}
+  杏仁豆腐: {contains: [milk], may: [gelatin, almond]}

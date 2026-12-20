@@ -1,0 +1,33 @@
+split: holdout
+title: 喫茶店
+lines:
+  - "■お飲み物"
+  - "ブレンドコーヒー 450円"
+  - "カフェオレ 520円"
+  - "クリームソーダ 650円"
+  - "■お食事"
+  - "ミックスサンド 750円"
+  - "たまごサンド 680円"
+  - "チーズトースト 580円"
+  - "ピザトースト 720円"
+  - "ドライカレー 900円"
+  - "エビピラフ 950円"
+  - "ミートソーススパゲティ 920円"
+  - "■甘味"
+  - "ホットケーキ 700円"
+  - "チョコレートパフェ 880円"
+  - "コーヒーゼリー 550円"
+dishes:
+  ブレンドコーヒー: {contains: [], may: []}
+  カフェオレ: {contains: [milk], may: []}
+  クリームソーダ: {contains: [milk], may: [egg]}
+  ミックスサンド: {contains: [wheat, egg, pork], may: [milk, soy, fish]}
+  たまごサンド: {contains: [wheat, egg], may: [milk, soy]}
+  チーズトースト: {contains: [wheat, milk], may: [egg, soy]}
+  ピザトースト: {contains: [wheat, milk], may: [pork, egg, soy]}
+  ドライカレー: {contains: [], may: [beef, pork, chicken, wheat, milk, soy, apple]}
+  エビピラフ: {contains: [shrimp], may: [milk, chicken, wheat, soy, alcohol]}
+  ミートソーススパゲティ: {contains: [wheat, beef, pork], may: [milk, alcohol, egg, soy, chicken]}
+  ホットケーキ: {contains: [wheat, egg, milk], may: [honey, soy]}
+  チョコレートパフェ: {contains: [milk], may: [egg, wheat, soy, banana, almond, peanut, gelatin]}
+  コーヒーゼリー: {contains: [], may: [gelatin, milk, pork]}

@@ -1,0 +1,30 @@
+# split: dev = used while building. holdout = written after the rules were frozen.
+# Each dish: what the usual recipe contains, and what it may contain depending on the kitchen.
+# Labels were drafted with Claude from general cooking knowledge, and nobody has checked them. The restaurants are invented.
+split: dev
+title: うどん・そば処
+lines:
+  - "【うどん】"
+  - "かけうどん ……… 480円"
+  - "きつねうどん ……… 620円"
+  - "天ぷらうどん ……… 890円"
+  - "カレーうどん ……… 780円"
+  - "【そば】"
+  - "ざるそば ……… 650円"
+  - "たぬきそば ……… 620円"
+  - "月見そば ……… 640円"
+  - "【ご飯もの】"
+  - "いなり寿司 ……… 280円"
+  - "鮭おにぎり ……… 180円"
+  - "親子丼 ……… 820円"
+dishes:
+  かけうどん: {contains: [wheat, soy, fish], may: [alcohol, mackerel, egg]}
+  きつねうどん: {contains: [wheat, soy, fish], may: [alcohol, mackerel, egg]}
+  天ぷらうどん: {contains: [wheat, soy, fish, egg, shrimp], may: [alcohol, mackerel, squid]}
+  カレーうどん: {contains: [wheat, soy, fish], may: [alcohol, mackerel, beef, pork, chicken, milk]}
+  ざるそば: {contains: [buckwheat, wheat, soy, fish, alcohol], may: [mackerel, shrimp, crab]}
+  たぬきそば: {contains: [buckwheat, wheat, soy, fish, egg], may: [alcohol, mackerel, shrimp]}
+  月見そば: {contains: [buckwheat, wheat, soy, fish, egg], may: [alcohol, mackerel]}
+  いなり寿司: {contains: [soy, wheat], may: [fish, alcohol, sesame]}
+  鮭おにぎり: {contains: [fish, salmon], may: [shrimp, crab]}
+  親子丼: {contains: [chicken, egg, fish, soy, wheat, alcohol], may: [mackerel]}

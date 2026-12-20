@@ -1,0 +1,28 @@
+split: dev
+title: 居酒屋
+lines:
+  - "◆一品料理"
+  - "だし巻き卵 580円"
+  - "自家製ポテトサラダ 480円"
+  - "焼き鳥盛り合わせ 980円"
+  - "たこ焼き 600円"
+  - "刺身盛り合わせ 1,480円"
+  - "肉じゃが 550円"
+  - "揚げ出し豆腐 520円"
+  - "チーズ入りつくね 620円"
+  - "牡蠣の土手鍋 1,280円"
+  - "◆お飲み物"
+  - "生ビール 550円"
+  - "緑茶 250円"
+dishes:
+  だし巻き卵: {contains: [egg, fish], may: [soy, wheat, alcohol, mackerel]}
+  自家製ポテトサラダ: {contains: [egg], may: [pork, soy, milk]}
+  焼き鳥盛り合わせ: {contains: [chicken], may: [soy, wheat, alcohol, pork]}
+  たこ焼き: {contains: [shellfish, wheat, egg, fish], may: [soy, shrimp, yam, milk, apple]}
+  刺身盛り合わせ: {contains: [fish, soy, wheat], may: [squid, shrimp, salmon, mackerel, shellfish, salmon_roe]}
+  肉じゃが: {contains: [soy, wheat, fish], may: [beef, pork, alcohol]}
+  揚げ出し豆腐: {contains: [soy, wheat, fish, alcohol], may: [mackerel]}
+  チーズ入りつくね: {contains: [chicken, milk], may: [egg, wheat, soy, alcohol, yam]}
+  牡蠣の土手鍋: {contains: [shellfish, soy], may: [fish, alcohol, wheat]}
+  生ビール: {contains: [alcohol], may: [wheat]}
+  緑茶: {contains: [], may: []}

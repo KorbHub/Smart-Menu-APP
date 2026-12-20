@@ -1,0 +1,102 @@
+{
+  "dev, clean": {
+    "answers checked": 533,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 13,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.908,
+    "cleared when it should": 0.892,
+    "said avoid when it was fine": 0.0
+  },
+  "dev, phone": {
+    "answers checked": 533,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 13,
+    "name garbled, shown with its price": 13,
+    "said avoid when it should": 0.817,
+    "cleared when it should": 0.752,
+    "said avoid when it was fine": 0.0
+  },
+  "dev, text": {
+    "answers checked": 533,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.969,
+    "cleared when it should": 0.907,
+    "said avoid when it was fine": 0.0
+  },
+  "dev, text, unknown = fine": {
+    "answers checked": 533,
+    "wrongly cleared": 5,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.969,
+    "cleared when it should": 0.954,
+    "said avoid when it was fine": 0.0
+  },
+  "holdout, clean": {
+    "answers checked": 494,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.549,
+    "cleared when it should": 0.078,
+    "said avoid when it was fine": 0.0
+  },
+  "holdout, phone": {
+    "answers checked": 494,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.48,
+    "cleared when it should": 0.078,
+    "said avoid when it was fine": 0.0
+  },
+  "holdout, text": {
+    "answers checked": 494,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.549,
+    "cleared when it should": 0.078,
+    "said avoid when it was fine": 0.0
+  },
+  "holdout, text, unknown = fine": {
+    "answers checked": 494,
+    "wrongly cleared": 105,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.549,
+    "cleared when it should": 0.986,
+    "said avoid when it was fine": 0.0
+  },
+  "\u55ab\u8336\u5e97, text, general list": {
+    "answers checked": 169,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 0.71,
+    "cleared when it should": 0.0,
+    "said avoid when it was fine": 0.0
+  },
+  "\u55ab\u8336\u5e97, text, its own recipes": {
+    "answers checked": 169,
+    "wrongly cleared": 0,
+    "dish lost without a warning": 0,
+    "dish not read, and the app said so": 0,
+    "name garbled, shown with its price": 0,
+    "said avoid when it should": 1.0,
+    "cleared when it should": 0.991,
+    "said avoid when it was fine": 0.0
+  }
+}
