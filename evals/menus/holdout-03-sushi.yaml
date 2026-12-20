@@ -1,0 +1,32 @@
+split: holdout
+title: 寿司処
+lines:
+  - "◆お寿司"
+  - "上にぎり 2,400円"
+  - "ちらし寿司 1,800円"
+  - "鉄火丼 1,600円"
+  - "いくら丼 2,200円"
+  - "かっぱ巻き 400円"
+  - "納豆巻き 450円"
+  - "ねぎとろ巻き 700円"
+  - "◆一品"
+  - "しめ鯖 780円"
+  - "玉子焼き 500円"
+  - "茶碗蒸し 450円"
+  - "あさりの酒蒸し 820円"
+  - "あら汁 350円"
+  - "日本酒 600円"
+dishes:
+  上にぎり: {contains: [fish], may: [shrimp, squid, salmon_roe, egg, salmon, shellfish, alcohol, soy, wheat, mackerel, crab, abalone]}
+  ちらし寿司: {contains: [fish, egg], may: [shrimp, squid, salmon_roe, soy, wheat, alcohol, salmon, shellfish, crab]}
+  鉄火丼: {contains: [fish], may: [soy, wheat, alcohol, shrimp, crab]}
+  いくら丼: {contains: [salmon_roe, fish], may: [soy, wheat, alcohol, shrimp, crab]}
+  かっぱ巻き: {contains: [], may: [sesame, alcohol, shrimp, crab]}
+  納豆巻き: {contains: [soy], may: [wheat, fish, alcohol, shrimp, crab]}
+  ねぎとろ巻き: {contains: [fish], may: [soy, wheat, alcohol, shrimp, crab]}
+  しめ鯖: {contains: [fish, mackerel], may: [soy, alcohol]}
+  玉子焼き: {contains: [egg], may: [fish, soy, wheat, alcohol]}
+  茶碗蒸し: {contains: [egg, fish], may: [shrimp, chicken, soy, wheat, alcohol]}
+  あさりの酒蒸し: {contains: [shellfish, alcohol], may: [soy, wheat]}
+  あら汁: {contains: [fish, soy], may: [alcohol, mackerel, salmon]}
+  日本酒: {contains: [alcohol], may: []}
