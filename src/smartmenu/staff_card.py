@@ -23,9 +23,12 @@ class StaffCard(BaseModel):
 
 
 def staff_card(results: list[ItemResult], needs: Needs) -> StaffCard:
-    names = [r.item.name for r in results]
+    # The price helps the staff find the dish when the camera misread its name.
+    names = [
+        r.item.name + (f"（{r.item.price_yen:,}円）" if r.item.price_yen else "") for r in results
+    ]
     ja = ["すみません。食べられないものがあります。", "", "【食べられないもの】"]
-    en = ["Excuse me. There are things I cannot eat.", "", "[I cannot eat]"]
+    en = ["Excuse me. There are things I cannot eat.", "", "[My diet and allergies]"]
     ja += [f"・{label}" for label in needs.labels_ja]
     en += [f"- {label}" for label in needs.labels_en]
     ja += ["", "次の料理に入っていますか？だし・ソース・たれも含めて教えてください。"]
@@ -35,6 +38,6 @@ def staff_card(results: list[ItemResult], needs: Needs) -> StaffCard:
     if needs.has_allergy:
         ja += ["", "アレルギーがあります。同じ油や調理器具を使っているかどうかも教えてください。"]
         en += ["", "I have an allergy. Please also tell me if the same oil or tools are used."]
-    ja += ["", "お答え： " + " ／ ".join(a for a, _ in ANSWERS)]
+    ja += ["", "お答え：", " ／ ".join(a for a, _ in ANSWERS)]
     en += ["", "Answer: " + " / ".join(b for _, b in ANSWERS)]
     return StaffCard(japanese="\n".join(ja), english="\n".join(en))

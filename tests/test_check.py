@@ -24,6 +24,11 @@ def test_an_unknown_dish_is_never_cleared(verdicts, name):
     assert verdicts(f"{name} 800円", allergens=["peanut"]) == {name: "ask"}
 
 
+def test_the_person_is_told_when_we_do_not_know_the_dish(k):
+    [result] = run(k.needs(allergens=["peanut"]), text="謎の煮込み 800円").results
+    assert result.reasons == ["This dish is not in our list, so we do not know what is in it."]
+
+
 def test_half_known_names_are_never_cleared(verdicts):
     assert verdicts("特選おまかせ枝豆 500円", allergens=["egg"]) == {"特選おまかせ枝豆": "ask"}
 
@@ -49,6 +54,10 @@ def test_lines_that_are_not_dishes_are_shown_not_dropped(k):
     assert report.unplaced_lines == ["本日のおすすめ"]
 
 
+def test_a_priced_line_with_a_marker_is_a_dish_not_a_heading(verdicts):
+    assert verdicts("★味噌汁 150円", diets=["no_fish"]) == {"味噌汁": "avoid"}
+
+
 def test_every_verdict_other_than_clear_has_a_reason(k, menus):
     for menu in menus:
         for diet in k.diets:
@@ -72,4 +81,4 @@ def test_the_staff_card_asks_about_shared_oil_only_for_allergies(k):
     for needs, asks in [(k.needs(allergens=["shrimp"]), True), (k.needs(diets=["halal"]), False)]:
         card = staff_card(run(needs, text="フライドポテト 380円").results, needs)
         assert ("同じ油" in card.japanese) is asks
-        assert "フライドポテト" in card.japanese
+        assert "フライドポテト（380円）" in card.japanese

@@ -33,11 +33,11 @@ def extract(lines: list[str], knowledge: Knowledge) -> Extraction:
             continue
         _flush(waiting, out, knowledge)
         waiting = None
-        if not _HAS_JAPANESE.search(name) or _HEADER.match(name):
+        if not _HAS_JAPANESE.search(name) or (price is None and _HEADER.match(name)):
             if name:
                 out.unplaced_lines.append(line)
         elif price is not None:
-            out.items.append(MenuItem(name=name, price_yen=price))
+            out.items.append(MenuItem(name=_HEADER.sub("", name).strip(), price_yen=price))
         else:
             waiting = name
     _flush(waiting, out, knowledge)

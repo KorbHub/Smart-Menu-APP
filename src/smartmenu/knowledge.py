@@ -63,7 +63,7 @@ class Knowledge:
             needs.labels_ja.append(diet["ja"])
         for key in allergens:
             needs.avoid.add(key)
-            needs.labels_en.append(self.tags[key]["en"])
+            needs.labels_en.append(f"Allergy: {self.tags[key]['en']}")
             needs.labels_ja.append(self.tags[key]["ja"])
         needs.ask -= needs.avoid
         return needs

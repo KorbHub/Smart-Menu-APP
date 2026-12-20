@@ -82,5 +82,21 @@ def test_a_hostile_model_cannot_clear_or_hide_a_dish(k, menus, seed, monkeypatch
         assert {fold(name) for name in menu["dishes"]} <= shown
 
 
+def test_when_the_readers_disagree_the_worse_name_decides(k, monkeypatch):
+    """Salmon rice ball printed, plum rice ball reported. They differ by one character."""
+
+    class OneWrongCharacter:
+        name = "wrong"
+
+        def read_menu(self, photo):
+            return Reading([MenuItem(name="梅おにぎり", price_yen=180)])
+
+    monkeypatch.setattr(pipeline, "read_page", lambda photo: Page(lines=["鮭おにぎり 180円"]))
+    needs = k.needs(allergens=["salmon"])
+    [result] = pipeline.run(needs, photo=b"-", model=OneWrongCharacter()).results
+    assert result.verdict is Verdict.AVOID
+    assert any("鮭おにぎり" in reason for reason in result.reasons)
+
+
 def _cleared(report) -> set[str]:
     return {fold(r.item.name) for r in report.results if r.verdict is Verdict.NO_KNOWN_CONFLICT}
